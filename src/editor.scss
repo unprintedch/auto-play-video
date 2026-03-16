@@ -1,0 +1,33 @@
+
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-telex-auto-play-video {
+	.auto-play-video-controls {
+		display: flex;
+		gap: 1rem;
+		margin-top: 1rem;
+		padding: 1rem;
+		background: #f0f0f0;
+		justify-content: center;
+	}
+
+	.components-placeholder {
+		min-height: 200px;
+	}
+
+	.auto-play-video-wrapper--cover {
+		.auto-play-video-container--cover {
+			min-height: 400px;
+			height: 100%;
+			video {
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
+			}
+		}
+	}
+}

@@ -1,0 +1,67 @@
+
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "telex/auto-play-video",
+	"version": "0.1.0",
+	"title": "Auto Play Video",
+	"category": "media",
+	"icon": "video-alt3",
+	"description": "A video that automatically plays when it enters the middle zone of the viewport and pauses when it leaves.",
+	"example": {
+		"attributes": {
+			"videoUrl": "https://example.com/sample-video.mp4",
+			"showControls": true
+		}
+	},
+	"attributes": {
+		"videoUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"videoId": {
+			"type": "number"
+		},
+		"showControls": {
+			"type": "boolean",
+			"default": true
+		},
+		"loop": {
+			"type": "boolean",
+			"default": false
+		},
+		"viewportZone": {
+			"type": "number",
+			"default": 30
+		},
+		"overlayColor": {
+			"type": "string",
+			"default": "#000000"
+		},
+		"overlayOpacity": {
+			"type": "number",
+			"default": 50
+		},
+		"cover": {
+			"type": "boolean",
+			"default": false
+		},
+		"playOnHover": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "auto-play-video",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}
