@@ -66,10 +66,16 @@ if ( empty( $video_url ) && ! empty( $attributes['videoUrl'] ) && is_string( $at
 	$video_url = esc_url_raw( $attributes['videoUrl'] );
 }
 
+// Fallback 1 : image mise en avant si pas de vidéo.
+$fallback_image_url = '';
 if ( empty( $video_url ) ) {
-	return '';
+	$thumbnail_id = get_post_thumbnail_id( $context_post_id > 0 ? $context_post_id : null );
+	if ( $thumbnail_id ) {
+		$fallback_image_url = wp_get_attachment_image_url( $thumbnail_id, 'full' ) ?: '';
+	}
 }
 
+// Fallback 2 : fond noir — on continue même sans vidéo ni image.
 $show_controls = ! empty( $attributes['showControls'] );
 $loop          = ! empty( $attributes['loop'] );
 $cover         = ! empty( $attributes['cover'] );
@@ -100,25 +106,39 @@ if ( $cover ) {
 }
 
 $wrapper_attributes = get_block_wrapper_attributes( $wrapper_options );
+$image_classes      = 'auto-play-video__image-fallback' . ( $cover ? ' auto-play-video__image-fallback--cover' : '' );
 $video_classes      = 'auto-play-video__video' . ( $cover ? ' auto-play-video__video--cover' : '' );
 $container_classes  = 'auto-play-video-container' . ( $cover ? ' auto-play-video-container--cover' : '' );
 
 ob_start();
 ?>
-<div <?php echo $wrapper_attributes; ?>>
+<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="<?php echo esc_attr( $container_classes ); ?>">
-		<video
-			class="<?php echo esc_attr( $video_classes ); ?>"
-			src="<?php echo esc_url( $video_url ); ?>"
-			muted
-			playsinline
-			<?php echo $show_controls ? 'controls' : ''; ?>
-			<?php echo $loop ? 'loop' : ''; ?>
-			data-auto-play-video="true"
-			data-viewport-zone="<?php echo esc_attr( (string) $viewport_zone ); ?>"
-			data-overlay-color="<?php echo esc_attr( $overlay_color ); ?>"
-			data-overlay-opacity="<?php echo esc_attr( (string) $overlay_opacity ); ?>"
-		></video>
+
+		<?php if ( ! empty( $video_url ) ) : ?>
+			<video
+				class="<?php echo esc_attr( $video_classes ); ?>"
+				src="<?php echo esc_url( $video_url ); ?>"
+				muted
+				playsinline
+				<?php echo $show_controls ? 'controls' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo $loop ? 'loop' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				data-auto-play-video="true"
+				data-viewport-zone="<?php echo esc_attr( (string) $viewport_zone ); ?>"
+				data-overlay-color="<?php echo esc_attr( $overlay_color ); ?>"
+				data-overlay-opacity="<?php echo esc_attr( (string) $overlay_opacity ); ?>"
+			></video>
+		<?php elseif ( ! empty( $fallback_image_url ) ) : ?>
+			<img
+				class="<?php echo esc_attr( $image_classes ); ?>"
+				src="<?php echo esc_url( $fallback_image_url ); ?>"
+				alt="<?php echo esc_attr( get_the_title( $context_post_id > 0 ? $context_post_id : null ) ); ?>"
+				loading="lazy"
+			/>
+		<?php else : ?>
+			<div class="auto-play-video__color-fallback"></div>
+		<?php endif; ?>
+
 		<div
 			class="auto-play-video-overlay"
 			style="background-color: <?php echo esc_attr( $overlay_color ); ?>; opacity: <?php echo esc_attr( (string) ( $overlay_opacity / 100 ) ); ?>;"
